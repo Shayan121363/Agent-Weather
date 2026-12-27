@@ -1,0 +1,10 @@
+{
+  "model_name": "agentweather_precipitation_mm",
+  "metrics": {
+    "rmse": 0.3707,
+    "mae": 0.2883,
+    "r2": -0.4902
+  },
+  "description": "Best 24h forecast model for precipitation_mm (random_forest)",
+  "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_precipitation_mm.joblib"
+}

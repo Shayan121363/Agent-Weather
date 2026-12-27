@@ -1,0 +1,10 @@
+{
+  "model_name": "agentweather_aqi",
+  "metrics": {
+    "rmse": 8.0851,
+    "mae": 6.591,
+    "r2": -1.358
+  },
+  "description": "Best 24h forecast model for aqi (ridge)",
+  "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_aqi.joblib"
+}

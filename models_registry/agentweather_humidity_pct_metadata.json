@@ -1,0 +1,10 @@
+{
+  "model_name": "agentweather_humidity_pct",
+  "metrics": {
+    "rmse": 8.5917,
+    "mae": 6.9794,
+    "r2": -1.2431
+  },
+  "description": "Best 24h forecast model for humidity_pct (random_forest)",
+  "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_humidity_pct.joblib"
+}

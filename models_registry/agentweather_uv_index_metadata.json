@@ -1,0 +1,10 @@
+{
+  "model_name": "agentweather_uv_index",
+  "metrics": {
+    "rmse": 0.0657,
+    "mae": 0.0335,
+    "r2": 0.6534
+  },
+  "description": "Best 24h forecast model for uv_index (random_forest)",
+  "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_uv_index.joblib"
+}

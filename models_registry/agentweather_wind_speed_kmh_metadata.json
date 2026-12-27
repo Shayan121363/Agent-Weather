@@ -1,0 +1,10 @@
+{
+  "model_name": "agentweather_wind_speed_kmh",
+  "metrics": {
+    "rmse": 4.0469,
+    "mae": 3.0312,
+    "r2": -0.1059
+  },
+  "description": "Best 24h forecast model for wind_speed_kmh (random_forest)",
+  "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_wind_speed_kmh.joblib"
+}

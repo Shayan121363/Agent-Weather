@@ -1,0 +1,274 @@
+{
+  "aqi": {
+    "models": {
+      "baseline_naive": {
+        "family": "Baseline",
+        "metrics": {
+          "rmse": 8.2563,
+          "mae": 6.7976,
+          "r2": -1.4589
+        }
+      },
+      "random_forest": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 8.6077,
+          "mae": 6.6536,
+          "r2": -1.6726
+        }
+      },
+      "ridge": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 8.0851,
+          "mae": 6.591,
+          "r2": -1.358
+        }
+      }
+    },
+    "best_model": "ridge",
+    "best_rmse": 8.0851,
+    "baseline_rmse": 8.2563,
+    "improvement_pct": 2.07,
+    "replaced_registry_model": true,
+    "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_aqi.joblib"
+  },
+  "temperature_c": {
+    "models": {
+      "baseline_naive": {
+        "family": "Baseline",
+        "metrics": {
+          "rmse": 2.7985,
+          "mae": 2.072,
+          "r2": -0.0583
+        }
+      },
+      "random_forest": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 2.6716,
+          "mae": 2.3296,
+          "r2": 0.0355
+        }
+      },
+      "ridge": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 2.5995,
+          "mae": 2.272,
+          "r2": 0.0869
+        }
+      }
+    },
+    "best_model": "ridge",
+    "best_rmse": 2.5995,
+    "baseline_rmse": 2.7985,
+    "improvement_pct": 7.11,
+    "replaced_registry_model": true,
+    "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_temperature_c.joblib"
+  },
+  "precipitation_mm": {
+    "models": {
+      "baseline_naive": {
+        "family": "Baseline",
+        "metrics": {
+          "rmse": 0.4157,
+          "mae": 0.1554,
+          "r2": -0.8742
+        }
+      },
+      "random_forest": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 0.3707,
+          "mae": 0.2883,
+          "r2": -0.4902
+        }
+      },
+      "ridge": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 0.9109,
+          "mae": 0.6754,
+          "r2": -7.9994
+        }
+      }
+    },
+    "best_model": "random_forest",
+    "best_rmse": 0.3707,
+    "baseline_rmse": 0.4157,
+    "improvement_pct": 10.83,
+    "replaced_registry_model": true,
+    "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_precipitation_mm.joblib"
+  },
+  "rain_probability_pct": {
+    "models": {
+      "baseline_naive": {
+        "family": "Baseline",
+        "metrics": {
+          "rmse": 38.2524,
+          "mae": 20.5417,
+          "r2": -1.9219
+        }
+      },
+      "random_forest": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 47.3246,
+          "mae": 44.3651,
+          "r2": -3.4722
+        }
+      },
+      "ridge": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 53.6026,
+          "mae": 39.8333,
+          "r2": -4.7374
+        }
+      }
+    },
+    "best_model": "random_forest",
+    "best_rmse": 47.3246,
+    "baseline_rmse": 38.2524,
+    "improvement_pct": -23.72,
+    "replaced_registry_model": true,
+    "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_rain_probability_pct.joblib"
+  },
+  "humidity_pct": {
+    "models": {
+      "baseline_naive": {
+        "family": "Baseline",
+        "metrics": {
+          "rmse": 9.1232,
+          "mae": 7.2917,
+          "r2": -1.5292
+        }
+      },
+      "random_forest": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 8.5917,
+          "mae": 6.9794,
+          "r2": -1.2431
+        }
+      },
+      "ridge": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 10.6066,
+          "mae": 8.8662,
+          "r2": -2.4186
+        }
+      }
+    },
+    "best_model": "random_forest",
+    "best_rmse": 8.5917,
+    "baseline_rmse": 9.1232,
+    "improvement_pct": 5.83,
+    "replaced_registry_model": true,
+    "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_humidity_pct.joblib"
+  },
+  "uv_index": {
+    "models": {
+      "baseline_naive": {
+        "family": "Baseline",
+        "metrics": {
+          "rmse": 0.0634,
+          "mae": 0.025,
+          "r2": 0.6774
+        }
+      },
+      "random_forest": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 0.0657,
+          "mae": 0.0335,
+          "r2": 0.6534
+        }
+      },
+      "ridge": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 0.1049,
+          "mae": 0.0716,
+          "r2": 0.1159
+        }
+      }
+    },
+    "best_model": "random_forest",
+    "best_rmse": 0.0657,
+    "baseline_rmse": 0.0634,
+    "improvement_pct": -3.63,
+    "replaced_registry_model": true,
+    "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_uv_index.joblib"
+  },
+  "wind_speed_kmh": {
+    "models": {
+      "baseline_naive": {
+        "family": "Baseline",
+        "metrics": {
+          "rmse": 5.17,
+          "mae": 4.0012,
+          "r2": -0.8048
+        }
+      },
+      "random_forest": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 4.0469,
+          "mae": 3.0312,
+          "r2": -0.1059
+        }
+      },
+      "ridge": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 8.3158,
+          "mae": 6.2113,
+          "r2": -3.6694
+        }
+      }
+    },
+    "best_model": "random_forest",
+    "best_rmse": 4.0469,
+    "baseline_rmse": 5.17,
+    "improvement_pct": 21.72,
+    "replaced_registry_model": true,
+    "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_wind_speed_kmh.joblib"
+  },
+  "wind_direction_deg": {
+    "models": {
+      "baseline_naive": {
+        "family": "Baseline",
+        "metrics": {
+          "rmse": 89.6781,
+          "mae": 60.25,
+          "r2": -4.292
+        }
+      },
+      "random_forest": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 59.3489,
+          "mae": 46.8639,
+          "r2": -1.3178
+        }
+      },
+      "ridge": {
+        "family": "Classical ML",
+        "metrics": {
+          "rmse": 108.9686,
+          "mae": 79.0738,
+          "r2": -6.8136
+        }
+      }
+    },
+    "best_model": "random_forest",
+    "best_rmse": 59.3489,
+    "baseline_rmse": 89.6781,
+    "improvement_pct": 33.82,
+    "replaced_registry_model": true,
+    "artifact_path": "D:\\Agent Weather\\models_registry\\best_model_wind_direction_deg.joblib"
+  }
+}
