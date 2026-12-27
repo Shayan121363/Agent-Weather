@@ -12,6 +12,7 @@ All ledgers support persistence to local Parquet/JSON and syncing to Hopsworks F
 import os
 import json
 import time
+import uuid
 import datetime
 import pandas as pd
 from typing import Dict, Any, List, Optional
@@ -42,9 +43,17 @@ class LedgerManager:
         return pd.DataFrame()
 
     def _safe_write_parquet(self, df: pd.DataFrame, path: str):
-        tmp_path = f"{path}.tmp"
-        df.to_parquet(tmp_path, index=False)
-        os.replace(tmp_path, path)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp_path = f"{path}.{uuid.uuid4().hex}.tmp"
+        try:
+            df.to_parquet(tmp_path, index=False)
+            os.replace(tmp_path, path)
+        finally:
+            if os.path.exists(tmp_path):
+                try:
+                    os.remove(tmp_path)
+                except OSError:
+                    pass
 
     # 1. Forecast Ledger
     def log_forecasts(self, forecast_records: List[Dict[str, Any]]):
