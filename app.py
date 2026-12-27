@@ -59,7 +59,9 @@ st.markdown("""
         border-radius: 12px;
         padding: 18px 22px;
         line-height: 1.65;
+        overflow-x: auto;
     }
+    .news-card table { width: 100%; border-collapse: collapse; }
     [data-baseweb="tab-list"] { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
     @media (max-width: 768px) {
         .block-container { padding: 0.75rem 0.75rem 1.5rem; }
@@ -235,33 +237,30 @@ with tab1:
 
 # ==================== TAB 2: WEATHER REPORT & ALERTS ====================
 with tab2:
-    c_alerts, c_report = st.columns([1, 1.35])
-    with c_alerts:
-        st.subheader("🚨 Active Hazard Alerts")
-        alerts = latest_state.get("alerts", [])
-        if alerts:
-            for a in alerts:
-                sev = a.get("severity", "ADVISORY")
-                st.markdown(
-                    f"<div class='alert-card alert-{sev}'><b>[{sev}] {a.get('headline', '')}</b><br>"
-                    f"<small>Audience: <b>{a.get('audience', '')}</b> • Metric: <code>{a.get('metric', '')}</code></small><br>"
-                    f"{a.get('advice', '')}</div>",
-                    unsafe_allow_html=True,
-                )
-        else:
+    st.subheader("🚨 Active Hazard Alerts")
+    alerts = latest_state.get("alerts", [])
+    if alerts:
+        for a in alerts:
+            sev = a.get("severity", "ADVISORY")
             st.markdown(
-                "<div class='alert-card alert-CLEAR'><b>[ALL CLEAR] Nominal Conditions</b><br>"
-                "No hazardous AQI, heat, UV, wind, or flood thresholds projected in the next 24 hours.</div>",
+                f"<div class='alert-card alert-{sev}'><b>[{sev}] {a.get('headline', '')}</b><br>"
+                f"<small>Audience: <b>{a.get('audience', '')}</b> • Metric: <code>{a.get('metric', '')}</code></small><br>"
+                f"{a.get('advice', '')}</div>",
                 unsafe_allow_html=True,
             )
+    else:
+        st.markdown(
+            "<div class='alert-card alert-CLEAR'><b>[ALL CLEAR] Nominal Conditions</b> — "
+            "No hazardous AQI, heat, UV, wind, or flood thresholds projected in the next 24 hours.</div>",
+            unsafe_allow_html=True,
+        )
 
-    with c_report:
-        st.subheader("🎙️ AI Broadcast Weather Report")
-        report_md = latest_state.get("weather_report", "")
-        if report_md:
-            st.markdown(f"<div class='news-card'>\n\n{report_md}\n\n</div>", unsafe_allow_html=True)
-        else:
-            st.info("Run the Agent Workflow to generate the latest news-style weather bulletin.")
+    st.subheader("🎙️ AI Broadcast Weather Report")
+    report_md = latest_state.get("weather_report", "")
+    if report_md:
+        st.markdown(f"<div class='news-card'>\n\n{report_md}\n\n</div>", unsafe_allow_html=True)
+    else:
+        st.info("Run the Agent Workflow to generate the latest news-style weather bulletin.")
 
 # ==================== TAB 3: EDA, MODELS & SHAP ====================
 with tab3:
