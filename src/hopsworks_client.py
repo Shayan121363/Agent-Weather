@@ -79,7 +79,10 @@ class FeatureStoreManager:
 
         local_path = os.path.join(DATA_PROCESSED_DIR, f"{name}_v{version}.parquet")
         if os.path.exists(local_path):
-            return pd.read_parquet(local_path)
+            try:
+                return pd.read_parquet(local_path)
+            except Exception as e:
+                logger.warning(f"Failed to read local parquet '{local_path}': {e}")
         
         # Also check csv
         local_csv = os.path.join(DATA_PROCESSED_DIR, f"{name}_v{version}.csv")

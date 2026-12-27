@@ -33,6 +33,19 @@ class LedgerManager:
         self.drift_log_file = os.path.join(LOGS_DIR, "drift_ledger.parquet")
         self.latest_state_file = os.path.join(LOGS_DIR, "latest_agent_state.json")
 
+    def _safe_read_parquet(self, path: str) -> pd.DataFrame:
+        if os.path.exists(path):
+            try:
+                return pd.read_parquet(path)
+            except Exception as e:
+                logger.warning(f"Could not read parquet '{path}' ({e}); resetting local cache.")
+        return pd.DataFrame()
+
+    def _safe_write_parquet(self, df: pd.DataFrame, path: str):
+        tmp_path = f"{path}.tmp"
+        df.to_parquet(tmp_path, index=False)
+        os.replace(tmp_path, path)
+
     # 1. Forecast Ledger
     def log_forecasts(self, forecast_records: List[Dict[str, Any]]):
         """
@@ -40,14 +53,14 @@ class LedgerManager:
         Each record: {timestamp, forecast_for_time, metric, predicted_value, model_name, confidence_interval}
         """
         new_df = pd.DataFrame(forecast_records)
-        if os.path.exists(self.forecast_ledger_file):
-            existing_df = pd.read_parquet(self.forecast_ledger_file)
+        existing_df = self._safe_read_parquet(self.forecast_ledger_file)
+        if not existing_df.empty:
             combined = pd.concat([existing_df, new_df], ignore_index=True)
             combined = combined.drop_duplicates(subset=["timestamp", "forecast_for_time", "metric"])
         else:
             combined = new_df
         
-        combined.to_parquet(self.forecast_ledger_file, index=False)
+        self._safe_write_parquet(combined, self.forecast_ledger_file)
         logger.info(f"Logged {len(forecast_records)} forecast records to Forecast Ledger.")
         
         # Sync to Hopsworks
@@ -60,9 +73,7 @@ class LedgerManager:
         )
 
     def get_forecast_ledger(self) -> pd.DataFrame:
-        if os.path.exists(self.forecast_ledger_file):
-            return pd.read_parquet(self.forecast_ledger_file)
-        return pd.DataFrame()
+        return self._safe_read_parquet(self.forecast_ledger_file)
 
     # 2. Agent Call Log
     def log_agent_call(self, agent_name: str, prompt: str, response: str, latency_ms: float, status: str = "SUCCESS", model: str = "Groq-Llama3/Fallback", error_msg: Optional[str] = None):
@@ -135,12 +146,12 @@ class LedgerManager:
             "details": details
         }
         new_df = pd.DataFrame([entry])
-        if os.path.exists(self.drift_log_file):
-            existing_df = pd.read_parquet(self.drift_log_file)
+        existing_df = self._safe_read_parquet(self.drift_log_file)
+        if not existing_df.empty:
             combined = pd.concat([existing_df, new_df], ignore_index=True)
         else:
             combined = new_df
-        combined.to_parquet(self.drift_log_file, index=False)
+        self._safe_write_parquet(combined, self.drift_log_file)
         logger.info(f"Drift event logged: {metric} ({drift_type}) score={score:.4f} > th={threshold} => {action_taken}")
 
         # Sync to Hopsworks
@@ -153,9 +164,7 @@ class LedgerManager:
         )
 
     def get_drift_events(self) -> pd.DataFrame:
-        if os.path.exists(self.drift_log_file):
-            return pd.read_parquet(self.drift_log_file)
-        return pd.DataFrame()
+        return self._safe_read_parquet(self.drift_log_file)
 
     # 4. Latest Shared Agent State (for Dashboard & Cross-Run Context)
     def save_latest_state(self, state: Dict[str, Any]):
