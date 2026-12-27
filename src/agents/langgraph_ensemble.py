@@ -81,7 +81,7 @@ class LLMClient:
                         {"role": "user", "content": user_prompt},
                     ],
                     "temperature": 0.4,
-                    "max_tokens": 800,
+                    "max_tokens": 2048,
                 }
                 resp = requests.post(self.endpoint, headers=headers, json=payload, timeout=12)
                 latency = (time.time() - start_time) * 1000
