@@ -1,5 +1,8 @@
 # AgentWeather — Technical Report
 
+- **GitHub Repository**: https://github.com/Shayan121363/Agent-Weather
+- **Live Dashboard**: https://agent-weather-app.streamlit.app/
+
 ## 1. Data Sources & Multi-Source Fusion
 - **Live Weather Telemetry**: OpenWeather Current Weather API (`temperature_c`, `humidity_pct`, `wind_speed_kmh`, `wind_direction_deg`, `precipitation_mm`).
 - **Live Air Quality Telemetry**: AQICN / WAQI Geo-Feed API (`aqi`).
@@ -21,7 +24,7 @@
 Each of the 8 target series is trained using a chronological time-based split (last 7 days held out for validation) across three distinct families plus a 24-hour naive persistence baseline:
 - **Statistical**: `SARIMAX(1,1,1)x(1,0,0,24)`
 - **Classical ML**: `RandomForestRegressor` and `StandardScaler + Ridge`
-- **Deep Learning**: `StandardScaler + MLPRegressor` (neural network)
+- **Deep Learning**: `StandardScaler + PyTorchLSTMRegressor` (`torch.nn.LSTM` + `nn.Linear`, with `MLPRegressor` fallback if `torch` is unavailable)
 - **Evaluation**: Compared using **RMSE**, **MAE**, and **R²** against the 24-hour naive baseline.
 - **Registry Gate**: `ModelRegistryManager` only replaces the production model when the new candidate achieves a strictly lower validation RMSE.
 

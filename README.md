@@ -2,6 +2,9 @@
 
 Autonomous, serverless 24-hour weather & air-quality forecasting system powered by **PyTorch (LSTM)**, **Scikit-learn**, **SARIMAX**, **SHAP**, **Hopsworks Feature Store**, **LangGraph**, **Groq LLM**, **GitHub Actions**, and **Streamlit + Plotly**.
 
+- **Live Dashboard**: https://agent-weather-app.streamlit.app/
+- **Repository**: https://github.com/Shayan121363/Agent-Weather
+
 ## Forecasted Metrics (Next 24 Hours)
 1. **Air Quality Index (AQI)**
 2. **Temperature (°C)**
