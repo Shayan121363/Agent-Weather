@@ -23,7 +23,7 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .block-container { padding: 1.25rem 1.5rem 2rem; max-width: 1440px; }
+    .block-container { padding: 3.75rem 1.5rem 2rem !important; max-width: 1440px; }
     .hero-box {
         background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(99,102,241,0.14));
         border: 1px solid rgba(56,189,248,0.28);
@@ -62,9 +62,9 @@ st.markdown("""
         overflow-x: auto;
     }
     .news-card table { width: 100%; border-collapse: collapse; }
-    [data-baseweb="tab-list"] { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+    [data-baseweb="tab-list"] { flex-wrap: wrap; gap: 4px; }
     @media (max-width: 768px) {
-        .block-container { padding: 0.75rem 0.75rem 1.5rem; }
+        .block-container { padding: 3.5rem 0.75rem 1.5rem !important; }
         .hero-box, .news-card { padding: 14px 16px; }
         .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         [data-testid="stHorizontalBlock"] { flex-direction: column !important; gap: 0.75rem; }
@@ -91,8 +91,9 @@ PLOT_LAYOUT = dict(
     template="plotly_dark",
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(17,24,39,0.55)",
-    margin=dict(l=16, r=16, t=42, b=20),
-    font=dict(color="#E2E8F0"),
+    margin=dict(l=14, r=14, t=48, b=24),
+    font=dict(color="#E2E8F0", size=12),
+    title_font=dict(size=14),
 )
 
 THRESHOLD_LINES = {
@@ -114,7 +115,7 @@ def _aqi_badge(val: float) -> str:
 
 def _plot(fig: go.Figure, height: int = 340, **extra):
     fig.update_layout(**PLOT_LAYOUT, height=height, **extra)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False, "responsive": True})
 
 
 def _sync_city(target_city: str, fast_train: bool = True):
@@ -172,10 +173,10 @@ st.markdown(
 )
 
 tab1, tab2, tab3, tab4 = st.tabs([
-    "📈 24h Forecast",
+    "📈 Forecast",
     "📰 Report & Alerts",
-    "🔬 EDA, Models & SHAP",
-    "🛡️ Drift & Ledgers",
+    "🔬 EDA & SHAP",
+    "🛡️ Drift & Logs",
 ])
 
 # ==================== TAB 1: 24H FORECAST ====================
