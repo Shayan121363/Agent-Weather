@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-27T09:30:35.124096",
+  "timestamp": "2026-12-27T10:28:40.751882",
   "city": "TestCity",
   "forecast_summary": {
     "aqi": {
       "mean": 37.73,
-      "max": 38.08,
+      "max": 38.09,
       "min": 37.34
     },
     "temperature_c": {
-      "mean": 14.18,
+      "mean": 14.19,
       "max": 14.35,
       "min": 14.06
     },
@@ -29,7 +29,7 @@
     },
     "uv_index": {
       "mean": 0.03,
-      "max": 0.13,
+      "max": 0.14,
       "min": 0.0
     },
     "wind_speed_kmh": {
@@ -44,7 +44,7 @@
     }
   },
   "alerts": [],
-  "weather_report": "### 24-Hour Weather & Air Quality Desk \u2014 TestCity\n\n**Headline:** Expect temperatures between **14.06\u00b0C** and **14.35\u00b0C** (mean **14.18\u00b0C**) with peak air quality reaching **38.08 AQI**.\n\n**Atmospheric & Precipitation Outlook:**\n- **Rain & Humidity:** Precipitation peaks around **0.2 mm/h** (rain probability up to **47.2%**), with relative humidity ranging from **84.06%** to **84.06%**.\n- **Solar & Wind:** UV Index peaks at **0.13**, while surface winds reach up to **9.82 km/h**.\n\n**Safety & Hazard Advisories:**\n- All clear: No severe meteorological or air-quality hazards forecasted over the next 24 hours.\n",
+  "weather_report": "### 24-Hour Weather & Air Quality Desk \u2014 TestCity\n\n**Headline:** Expect temperatures between **14.06\u00b0C** and **14.35\u00b0C** (mean **14.19\u00b0C**) with peak air quality reaching **38.09 AQI**.\n\n**Atmospheric & Precipitation Outlook:**\n- **Rain & Humidity:** Precipitation peaks around **0.2 mm/h** (rain probability up to **47.2%**), with relative humidity ranging from **84.06%** to **84.06%**.\n- **Solar & Wind:** UV Index peaks at **0.14**, while surface winds reach up to **9.82 km/h**.\n\n**Safety & Hazard Advisories:**\n- All clear: No severe meteorological or air-quality hazards forecasted over the next 24 hours.\n",
   "drift_status": {
     "aqi_data": {
       "drift_type": "data_drift_zscore",

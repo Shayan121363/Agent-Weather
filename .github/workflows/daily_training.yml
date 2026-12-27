@@ -38,5 +38,5 @@ jobs:
 
       - name: Run Test Suite
         run: |
-          pytest tests/ -v
+          python -m pytest tests/ -v
 
